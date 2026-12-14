@@ -1,0 +1,124 @@
+
+</body>
+</html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dynamic Study Hub</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: white;
+      color: black;
+      margin: 0;
+      padding: 0;
+      transition: background-color 0.3s, color 0.3s;
+    }
+
+    .dark-mode {
+      background-color: #121212;
+      color: #ffffff;
+    }
+
+    header {
+      padding: 1rem;
+      background: #333;
+      color: #fff;
+      text-align: center;
+    }
+
+    .toggle-btn {
+      margin-top: 10px;
+      cursor: pointer;
+      background: #555;
+      color: white;
+      padding: 8px 12px;
+      border: none;
+      border-radius: 5px;
+    }
+
+    .login-box {
+      text-align: center;
+      margin: 2rem auto;
+      width: 300px;
+    }
+
+    .login-box input {
+      width: 100%;
+      padding: 10px;
+      margin: 10px 0;
+      border-radius: 5px;
+    }
+
+    .gallery {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 15px;
+      padding: 20px;
+    }
+
+    .gallery img {
+      width: 200px;
+      height: auto;
+      border-radius: 10px;
+      transition: transform 0.3s ease;
+    }
+
+    .gallery img:hover {
+      transform: scale(1.05);
+    }
+
+    .hidden {
+      display: none;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>Study Hub Website</h1>
+    <button class="toggle-btn" onclick="toggleDarkMode()">Toggle Dark Mode</button>
+  </header>
+
+  <div class="login-box" id="loginBox">
+    <h2>Login</h2>
+    <input type="text" id="username" placeholder="Username" required />
+    <input type="password" id="password" placeholder="Password" required />
+    <button onclick="login()">Login</button>
+    <p id="loginStatus" style="color: red;"></p>
+  </div>
+
+  <div id="content" class="hidden">
+    <h2 style="text-align:center;">Image Gallery</h2>
+    <div class="gallery">
+      <img src="st6.jpg" />
+      <img src="st4.jpg" />
+      <img src="c4.jpg "/>
+      <img src="https://via.placeholder.com/200x150?text=Image+4" />
+    </div>
+  </div>
+
+  <script>
+    function toggleDarkMode() {
+      document.body.classList.toggle("dark-mode");
+    }
+
+    function login() {
+      const username = document.getElementById("username").value;
+      const password = document.getElementById("password").value;
+
+      // Dummy credentials
+      if (username === "you're name" && password === "you're password ") {
+        document.getElementById("loginBox").classList.add("hidden");
+        document.getElementById("content").classList.remove("hidden");
+      } else {
+        document.getElementById("loginStatus").textContent = "Invalid credentials!";
+      }
+    }
+  </script>
+
+</body>
+</html>

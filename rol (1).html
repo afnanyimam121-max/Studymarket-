@@ -1,0 +1,102 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>The Story of Cristiano Ronaldo</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background-image: url('rol.jpg'); /* Replace with actual image path */
+      background-size: cover;
+      background-position: center;
+      color: white;
+      line-height: 1.6;
+      padding: 2rem;
+      backdrop-filter: brightness(100%);
+    }
+
+    .container {
+      max-width: 800px;
+      background: rgba(1, 2, 1, 0.2);
+      padding: 2rem;
+      border-radius: 10px;
+      margin: auto;
+      box-shadow: 0 0 10px rgba(255, 255, 255, 0.2);
+    }
+
+    h1, h2 {
+      text-align: center;
+      color: #f9c806;
+    }
+
+    .highlight {
+      color: #4cd137;
+    }
+
+    button {
+      display: block;
+      margin: 2rem auto;
+      padding: 0.7rem 2rem;
+      background: #f9c806;
+      color: #000;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      font-weight: bold;
+      transition: background 0.3s ease;
+    }
+
+    button:hover {
+      background: #d4a900;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>The Legendary Story of Cristiano Ronaldo</h1>
+    <p>
+      Cristiano Ronaldo dos Santos Aveiro, born on February 5, 1985, in Madeira, Portugal, is widely regarded as one of the greatest footballers of all time. His journey from humble beginnings to global superstardom is a tale of hard work, resilience, and relentless ambition.
+    </p>
+    <p>
+      Raised in a modest home, Ronaldo showed signs of extraordinary talent from a young age. At just 12, he left his family to join Sporting CP in Lisbon. It wasn’t easy—he faced loneliness, homesickness, and intense training—but he never gave up.
+    </p>
+    <p>
+      His breakthrough came when he dazzled Manchester United in a friendly match, leading to a swift signing by Sir Alex Ferguson. There, Ronaldo transformed from a skinny teenager with flashy footwork into a world-class athlete. He won three Premier League titles, a Champions League, and his first Ballon d'Or in 2008.
+    </p>
+    <p>
+      In 2009, Ronaldo joined Real Madrid for a then-record fee. Over nine seasons, he shattered records: 450 goals in 438 appearances, four more Ballon d'Ors, and four Champions League trophies. His rivalry with Lionel Messi defined an era of football.
+    </p>
+    <p>
+      Later, he played for Juventus, returned to Manchester United, and currently plays for Al-Nassr in Saudi Arabia. His influence transcends football—Ronaldo is a global icon, philanthropist, and inspiration to millions.
+    </p>
+    <h2 class="highlight">"Your love makes me strong, your hate makes me unstoppable."</h2>
+
+    <button onclick="showQuote()">Click for Motivation</button>
+    <h2 id="quote"></h2>
+  </div>
+
+  <script>
+    const quotes = [
+      "Dreams are not what you see in your sleep, dreams are things which do not let you sleep.",
+      "I’m living a dream I never want to wake up from.",
+      "We don’t want to tell our dreams. We want to show them.",
+      "Dedication, hard work all the time, and belief.",
+      "Talent without working hard is nothing."
+    ];
+
+    function showQuote() {
+      const index = Math.floor(Math.random() * quotes.length);
+      document.getElementById("quote").textContent = quotes[index];
+    }
+  </script>
+  <a href="imag1.html">back </a>
+</body>
+</html>

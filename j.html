@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Login/Register System</title>
+  <style>
+    body { font-family: Arial; padding: 20px; background: #f9f9f9; }
+    .box { max-width: 300px; margin: auto; background: white; padding: 20px; border-radius: 10px; box-shadow: 0 0 10px #ccc; }
+    input { width: 100%; padding: 10px; margin: 10px 0; border-radius: 5px; }
+    button { width: 100%; padding: 10px; border-radius: 5px; background: #007bff; color: white; border: none; cursor: pointer; }
+    .hidden { display: none; }
+    .gallery img { width: 200px; margin: 10px; border-radius: 10px; }
+  </style>
+</head>
+<body>
+
+<div class="box" id="registerBox">
+  <h2>Register</h2>
+  <input type="text" id="regUsername" placeholder="New Username">
+  <input type="password" id="regPassword" placeholder="New Password">
+  <button onclick="register()">Register</button>
+</div>
+
+<div class="box" id="loginBox">
+  <h2>Login</h2>
+  <input type="text" id="loginUsername" placeholder="Username">
+  <input type="password" id="loginPassword" placeholder="Password">
+  <button onclick="login()">Login</button>
+  <p id="loginStatus" style="color:red;"></p>
+</div>
+
+<div id="gallery" class="hidden">
+  <h2>Welcome! Here's the gallery:</h2>
+  <div class="gallery">
+    <img src="c4.jpg">
+    <img src="st4.jpg">
+    <img src="ts6e.jpg">
+  </div>
+</div>
+
+<script>
+  const users = [];
+
+  function register() {
+    const username = document.getElementById("regUsername").value.trim();
+    const password = document.getElementById("regPassword").value.trim();
+
+    if (username && password) {
+      users.push({ username, password });
+      alert("Registered successfully! Now log in.");
+      document.getElementById("regUsername").value = "";
+      document.getElementById("regPassword").value = "";
+    } else {
+      alert("Please enter a username and password.");
+    }
+  }
+
+  function login() {
+    const username = document.getElementById("loginUsername").value.trim();
+    const password = document.getElementById("loginPassword").value.trim();
+
+    const user = users.find(u => u.username === username && u.password === password);
+    
+    if (user) {
+      document.getElementById("loginBox").classList.add("hidden");
+      document.getElementById("registerBox").classList.add("hidden");
+      document.getElementById("gallery").classList.remove("hidden");
+    } else {
+      document.getElementById("loginStatus").innerText = "Invalid login!";
+    }
+  }
+</script>
+
+</body>
+</html>
